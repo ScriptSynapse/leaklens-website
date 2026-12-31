@@ -75,7 +75,7 @@ function siteMetadata(): Plugin {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), siteMetadata()],
-  build: { assetsInlineLimit: 0 },
-})
+  build: { assetsInlineLimit: 0, copyPublicDir: !isSsrBuild },
+}))

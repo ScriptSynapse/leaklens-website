@@ -6,12 +6,11 @@
 const repository = 'https://github.com/ScriptSynapse/leaklens'
 
 /**
- * PLACEHOLDER. Set this to the production origin once a domain is configured,
- * for example 'https://leaklens.example' (no trailing slash).
- * While it is null, the canonical link, og:url and the Sitemap line in
- * robots.txt are left out, and sitemap.xml uses `placeholderOrigin`.
+ * The production origin, without a slash at the end. The canonical link, social sharing
+ * image, robots.txt and sitemap.xml use it. Change it if the site moves to another domain.
+ * With null, the canonical link and the Sitemap line in robots.txt are left out.
  */
-const websiteUrl: string | null = null
+const websiteUrl: string | null = 'https://leaklens-website.vercel.app'
 
 export const site = {
   name: 'LEAKLENS',

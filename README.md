@@ -47,11 +47,11 @@ src/
 
 ## Deploy to Vercel
 
-1. Import this repository in Vercel. `vercel.json` contains the settings, and no environment variables are needed.
-2. Deploy, and connect a domain if you have one.
-3. Set `websiteUrl` in `src/config/site.ts` to the final address, for example `https://example.com`, and deploy again.
+The site is at <https://leaklens-website.vercel.app>.
 
-**`websiteUrl` is still a placeholder.** Until it is set, the build shows a warning, the page has no canonical URL, the social sharing image has no absolute address and may not appear in link previews, and `sitemap.xml` contains an example address.
+To set it up in another Vercel project, import this repository. `vercel.json` contains the settings, and no environment variables are needed.
+
+If the address changes, set `websiteUrl` in `src/config/site.ts` and deploy again. The canonical URL, the social sharing image, `robots.txt` and `sitemap.xml` depend on it.
 
 ## License
 

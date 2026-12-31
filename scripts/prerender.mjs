@@ -3,7 +3,8 @@
 import { readFile, rm, writeFile } from 'node:fs/promises'
 
 const page = new URL('../dist/index.html', import.meta.url)
-const serverBuild = new URL('../dist-ssr/', import.meta.url)
+// In node_modules, because the development server watches other folders and would lock this one.
+const serverBuild = new URL('../node_modules/.prerender/', import.meta.url)
 const placeholder = '<!--app-html-->'
 
 const { render } = await import(new URL('entry-server.js', serverBuild).href)
@@ -12,5 +13,6 @@ if (!template.includes(placeholder)) throw new Error(`${placeholder} is missing 
 
 const markup = render()
 await writeFile(page, template.replace(placeholder, () => markup))
-await rm(serverBuild, { recursive: true })
+// Windows can keep a file locked for a moment, for example while it is checked for viruses.
+await rm(serverBuild, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
 console.log(`Prerendered dist/index.html (${Math.round(markup.length / 1024)} kB of markup)`)
